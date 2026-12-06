@@ -75,7 +75,7 @@ Three things hold them, and their names are close enough to confuse:
 | Name | What it is | Where |
 |---|---|---|
 | **The claim tree** | The analysis itself: the 71 nodes, each a folder with its question claim, its scripts and its results. This is what runs | [`analysis/`](analysis/README.md) |
-| **The claim collection** | The 48 result claims, each naming the result file and the node it rests on. This is what the write-up is written from | [`Human-AI-collaboration/claims/claims.md`](Human-AI-collaboration/claims/claims.md) |
+| **The result claim collection** | The 48 result claims, each naming the result file and the node it rests on. This is what the write-up is written from. Elsewhere it is called the claim collection for short | [`Human-AI-collaboration/claims/claims.md`](Human-AI-collaboration/claims/claims.md) |
 | **The browsable view** | A generated, read-only mirror of the other two, made for reading on GitHub: one page per node, the 17 judgment calls on one page, and the claim collection with every link clickable and a map of which node each result claim rests on. Nothing is authored here | [`AI-generated/claim-tree/`](AI-generated/claim-tree/README.md) |
 
 ### Where the paper's setup is in this repository
