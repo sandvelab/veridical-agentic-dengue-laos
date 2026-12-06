@@ -1,6 +1,6 @@
 # The claim tree
 
-> **A snapshot, generated 2026-12-06 from the tree at commit `32c83bf`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.
+> **A snapshot, generated 2026-12-06 from the tree at commit `2bb1ee6`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.
 
 The analysis is a tree of questions. Each node states a **claim** — its *question claim*, the question it sets out to explore — and the **result** it found, and each child answers part of its parent. 71 nodes; 17 of them are forks between alternatives, where the reported analysis takes the main path and the paths not taken stay in the tree, complete and runnable. 48 *result claims* — the statements the analysis ended up supporting — are in the [claim collection](claims.md), each resting on a node.
 

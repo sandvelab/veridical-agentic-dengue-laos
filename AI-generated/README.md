@@ -55,7 +55,8 @@ them, not because they are disposable.
   node, one page per node laid out as **Claim:** and **Result:** with links into the node's
   real files (the **Claim:** there is the node's question claim), the claim collection with a
   map of which node each result claim rests on, and the
-  judgment calls with each fork's effect on the conclusion as `05_stability` recorded it. A
+  judgment calls with each fork's effect on the conclusion as `05_stability` recorded it,
+  and `tree.svg`, the tree's shape as one small image, which the root `README.md` embeds. A
   dated snapshot, committed, stamped with the commit it was built from.
 - `hierarchical-report/` — the linked drill-down over the claim tree (Rule 8). The tree
   supplies the upper levels; below them are four more, one page per scored combination: the

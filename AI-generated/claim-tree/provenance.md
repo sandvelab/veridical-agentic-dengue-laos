@@ -61,3 +61,33 @@ stands after both changes.
 The first invocation of this rebuild stopped partway on a file-permission error raised by the
 execution sandbox of the session, after the builder had cleared the folder; it was run again
 at once to completion, and the folder holds one complete build.
+
+## The rebuild of 2026-12-06 with the tree image — row 40
+
+```
+result:              AI-generated/claim-tree/   (README.md, claims.md, decisions.md, tree.svg,
+                     and one README.md per node under analysis/ -- 71 nodes, 48 claims,
+                     17 forks)
+script:              AI-internal/useful-scripts/build_claim_tree_md.py
+                     sha256:44065f8792364ff3c776b9ad306288e1053653721e4e7a55440ee9c039529977
+                     imports AI-internal/useful-scripts/build_hierarchical_report.py
+                     sha256:769304b52ba8b55e2fe45e4481a9077d07369b0cddf301eb7d56b0cd6f55303f
+                     and AI-internal/useful-scripts/claims.py
+                     sha256:f9c2951668c503c726ead0dabf626cf1a56875554ea62c3dc78516c7e4330ab3
+invocation:          .venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py
+inputs:              analysis/**/claim.md, Human-AI-collaboration/claims/claims.md, and for
+                     decisions.md analysis/05_stability/results/fork_sensitivity_both.csv with
+                     the two distribution files beside it
+commit:              2bb1ee6, with the builder's new function in the working tree and not yet
+                     committed; every input is as that commit has it
+produced:            2026-12-06
+node:                not a node -- a view over the tree, like the HTML report
+```
+
+The builder gained one output, `tree.svg`: the shape of the whole tree as one small image,
+depth left to right and one row per leaf, the main path solid, the paths not taken dashed and
+grey, each fork between alternatives drawn as a diamond. It is a diagram of structure and
+plots no values; everything drawn is read from the same `claim.md` files the pages are built
+from, so there is no data file to keep beside it. It was rendered once with `rsvg-convert`
+and looked at before the build. `README.md` embeds it at the first stop of its tour. No other
+page's content moved; the stamp on every page names the new date and commit.

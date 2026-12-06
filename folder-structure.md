@@ -7,6 +7,7 @@ What each directory is for, and the one rule that governs it. Create every folde
 <repo>/
 ├── readme-at-start.md      what THIS project is           read first, every session
 ├── README.md               what is here
+├── README-appendix.md      the full description the README summarises
 ├── MOTIVATION.md           why the repository is shaped this way
 ├── AGENTS.md               the standing instructions       part of the method
 ├── CLAUDE.md               pointer to AGENTS.md

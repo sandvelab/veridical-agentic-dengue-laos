@@ -2,7 +2,7 @@
 
 # The judgment calls
 
-> **A snapshot, generated 2026-12-06 from the tree at commit `32c83bf`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.
+> **A snapshot, generated 2026-12-06 from the tree at commit `2bb1ee6`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.
 
 Every judgment call this analysis made where another choice was also defensible is an **alternatives node** in the tree — 17 of them. Each row below is one: the question it answers, the child the reported analysis takes (the **main path**), the children it does not take, and how far the reported conclusion moved when that one fork was switched to a path not taken, everything else left alone.
 
@@ -34,4 +34,4 @@ Source: [`analysis/05_stability/results/fork_sensitivity_both.csv`](../../analys
 
 ---
 
-> **A snapshot, generated 2026-12-06 from the tree at commit `32c83bf`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.
+> **A snapshot, generated 2026-12-06 from the tree at commit `2bb1ee6`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.

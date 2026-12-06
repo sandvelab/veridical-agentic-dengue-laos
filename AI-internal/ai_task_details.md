@@ -3155,3 +3155,43 @@ files concerned were listed for the human in the session. Recorded in §4b under
   `1` near the top of the plan.
 - The archived manuscript is where the double duty of *claim* originates; if the two names
   work here they may be worth using there.
+
+## T41 — outside the plan: the README as one page, its appendix apart (2026-12-06)
+
+### What happened
+
+The human asked for five changes to the layout of `README.md`: the appendix as a separate
+document that is linked to; the table *Where the paper's setup is in this repository* at the
+end; no part called an executive summary; in the guided tour, the overview of each stop shown
+as a small inline image so that the page can be browsed, with links leading only to details;
+and the case in brief ahead of the tour. Just before, the human had asked that the table of
+the three places claims live call the collection the result claim collection.
+
+`README-appendix.md` holds appendices A to J with their text unchanged, their headings one
+level up and the one link into the README repointed. `README.md` now runs: the opening, the
+setup in one picture, the two kinds of claim, the case in brief, the guided tour, what to do
+if something is unclear, a pointer to the full description with a link per appendix section,
+and the mapping table.
+
+The tour's previews were chosen by what each stop's overview is. Two are figures the analysis
+already made, embedded as they stand: `fig_fork_sensitivity_both.png` (stop 2) and
+`fig_skill_distribution.png` (stop 4), each with its plotted values beside it. One is new:
+`build_claim_tree_md.py` writes `AI-generated/claim-tree/tree.svg`, the shape of the whole
+tree, from the same `claim.md` files as the pages; it was rendered with `rsvg-convert` and
+looked at, and the labels moved once so that no line crosses them. The other four overviews
+are not figures, and a picture of text would be a screenshot with no recipe: stop 3 is an
+excerpt of `analysis/results/main/conclusion.json`, 13 of its fields written into the README
+by a script that read the file; stop 5 is a five-box Mermaid diagram of the chain from a
+sentence to its command; stops 6 and 7 are small tables quoting the clean-room report and
+the plan-drift report of 2026-09-05. The plan-drift counts therefore stop at that date and do
+not include the decisions logged in rows 34 to 40, which the README says.
+
+Every relative link and anchor in `README.md`, `README-appendix.md`, `folder-structure.md`
+and the rebuilt overview, and every image path, was checked to resolve. The pages were not
+viewed as the repository host renders them. Ledger row 40 and a §4b entry.
+
+### Left open, for the human
+
+- How the previews look on the repository host, in particular the two figure widths and the
+  tree image in dark mode, where it keeps a white background.
+- Stops 3, 5, 6 and 7 could be given generated images too, if images are wanted throughout.
