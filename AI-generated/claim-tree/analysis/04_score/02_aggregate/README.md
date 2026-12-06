@@ -28,10 +28,12 @@ Competing ways of answering this node's claim. The reported analysis takes the *
 - [c_caseWeighted](c_caseWeighted/README.md) — *not taken*  
   Weight the headline mean by the cases actually observed in each cell, so the summary is dominated by the province-months where dengue was happening. A province reporting …
 
+**How much this choice matters.** Taking a path not taken here instead of the main path, with every other choice left alone, moved the reported skill score by at most **0.0835** on the development backtest and **0.0335** on the held-out year — rank 3 and 4 of 17 judgment calls. Bold means larger than the reference model's own re-run spread on that dataset. All 17 side by side: [the judgment calls](../../../decisions.md); source: [`fork_sensitivity_both.csv`](../../../../../analysis/05_stability/results/fork_sensitivity_both.csv).
+
 ## Material
 
 The node's own files: [`claim.md`](../../../../../analysis/04_score/02_aggregate/claim.md) · [`run.sh`](../../../../../analysis/04_score/02_aggregate/run.sh).
 
 ---
 
-> **A snapshot, generated 2026-09-27 from the tree at commit `3d89200`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.
+> **A snapshot, generated 2026-12-06 from the tree at commit `32c83bf`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.

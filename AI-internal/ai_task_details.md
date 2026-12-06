@@ -3077,3 +3077,65 @@ Every relative link and `#anchor` in the edited documents and in the rebuilt cla
 checked to resolve, with GitHub's heading slugs; the README's diagram was rendered with
 mermaid-cli. Ledger row 38 and a §4b entry. The task log carries two entries numbered T38,
 from rows 36 and 37; this entry is T39 and the duplicate is left as recorded.
+
+## T40 — outside the plan: what a newcomer could not tell (2026-12-06)
+
+### What happened
+
+The human read `README.md` as someone meeting the repository for the first time and sent six
+comments: readers do not know Chap; the difference between the claim graph, the claim tree and
+`claims.md` / `claim.md` is unclear, and *claim* appears to mean both the question an analysis
+starts from and the conclusion drawn from its result; the case needs a paragraph saying what
+it is before its result; the aim of veridical data science of avoiding over-tuning and
+over-optimistic conclusions on a static dataset should be stated, with the fact that no clear
+positive conclusion was reached here; the setup does not produce *one article* but in general
+a very early first-draft manuscript, of which this one is a showcase; and the write-up should
+be linked from the text that discusses it.
+
+The comments quote headings of the README that is public, which is row 37's. Row 38's
+reorganisation is in the working tree, staged and not committed, so the edits were made to
+that version and each comment matched to where its content now sits.
+
+The human's reading of *claim* is correct, and the archived manuscript says so itself: the
+word does double duty, interrogative at a node and declarative in the collection. The two
+senses are named **question claim** and **result claim**, the human's proposal, in prose only.
+File names, the `Claim:` label on node pages, the skills and `AGENTS.md` keep the single word,
+because they are the method the analysis ran under and the paths provenance records name.
+`README.md` gained a short section, *Two kinds of claim, and the three places they live*,
+ahead of the mapping table: the two definitions, the chain question claim → scripts → result
+files → result claim → text, and one table for the claim tree (`analysis/`), the claim
+collection (`Human-AI-collaboration/claims/claims.md`) and the browsable view
+(`AI-generated/claim-tree/`). *Claim graph* is not reintroduced.
+
+Also in `README.md`: Chap introduced and linked in the opening paragraph, in the case summary
+and in Appendix A; a paragraph on veridical data science and the overall conclusion near the
+top and a sentence in Appendix C; *What the case is* and *What it concluded* ahead of the four
+bullets of *The case in brief*, the second citing C48 and C2; a gloss of the skill score;
+Appendix A rewritten around the first-draft manuscript; and links to the write-up from the
+opening paragraph, the paragraph under the diagram, the Rule 9 row, stop 5 and Appendix G.
+`MOTIVATION.md`, the summary of `readme-at-start.md`, `analysis/README.md` and the READMEs of
+`Human-AI-collaboration/`, its `manuscript/` and `AI-generated/` carry the same terms. The
+settings table of `readme-at-start.md` was not touched.
+
+`build_claim_tree_md.py`: the overview's opening paragraph, its note on reading a node page
+and the opening of the collection page were reworded, and `AI-generated/claim-tree/` rebuilt.
+Its `provenance.md` gained a section for this build, which also records that row 38's rebuild
+of 2026-11-17 had appended none. The first invocation stopped on a permission error from the
+session's execution sandbox after the folder had been cleared, and was re-run to completion.
+
+Every relative link and `#anchor` in the ten edited or rebuilt entry documents was checked to
+resolve, 503 links. The README's diagram changed in two node labels only and was not
+re-rendered. Ledger row 39 and a §4b entry.
+
+### Left open, for the human
+
+- Rows 38 and 39 were committed as two commits and pushed on 2026-12-06, on the human's
+  instruction. The rebuilt claim-tree pages, row 38's `decisions.md` among them, are in the
+  second, because the one build on disk carries both rows' changes to the builder.
+- `AGENTS.md` still opens with *produce one article*. It was left as the instruction the
+  project ran under.
+- Two stray keystrokes are in the working tree and were left alone, and left out of both
+  commits: a tab at the start of the second paragraph of `AGENTS.md` §1, and a line holding
+  `1` near the top of the plan.
+- The archived manuscript is where the double duty of *claim* originates; if the two names
+  work here they may be worth using there.

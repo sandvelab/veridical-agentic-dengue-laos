@@ -1,10 +1,18 @@
 # The claim tree
 
-> **A snapshot, generated 2026-09-27 from the tree at commit `3d89200`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.
+> **A snapshot, generated 2026-12-06 from the tree at commit `32c83bf`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.
 
-The analysis is a tree of questions. Each node states a **claim** — what it sets out to establish — and the **result** it found, and each child answers part of its parent. 71 nodes; 17 of them are forks between alternatives, where the reported analysis takes the main path and the paths not taken stay in the tree, complete and runnable. 48 claims in the [claim collection](claims.md) rest on the nodes.
+The analysis is a tree of questions. Each node states a **claim** — its *question claim*, the question it sets out to explore — and the **result** it found, and each child answers part of its parent. 71 nodes; 17 of them are forks between alternatives, where the reported analysis takes the main path and the paths not taken stay in the tree, complete and runnable. 48 *result claims* — the statements the analysis ended up supporting — are in the [claim collection](claims.md), each resting on a node.
 
-**Ways in:** click down from [the root node](analysis/README.md), start from a claim in [the claim collection](claims.md), or use the list below. To descend a reported number to the per-cell scores it averages, build the HTML report (`/hierarchical-report`) and open `AI-generated/hierarchical-report/index.html`.
+## Three ways in
+
+- **The judgment calls** — [all 17 forks on one page](decisions.md): what each decides, which way the reported analysis went, and how far the conclusion moved when it went the other way.
+- **The result claims** — [every statement the analysis supports](claims.md), each linked to the node and the result file behind it.
+- **The tree** — the diagram and the list below; click down from [the root node](analysis/README.md).
+
+**How to read a node page.** **Claim:** is the node's question claim, from its `claim.md`. **Result:** is what its analysis found, verbatim from the same file. Then come the result claims from the collection that rest on the node, its children — *sub-analyses*, which all run, or *alternatives*, of which only the **main path** runs in the reported analysis — and, under *Material*, links into the node's real folder: `run.sh` (the main script), `scripts/`, `results/` and `provenance/`. A page marked *on a path not taken* is complete and was run by the stability analysis, but is not part of the reported result.
+
+To descend a reported number to the per-cell scores it averages, open the HTML report, `AI-generated/hierarchical-report/index.html`, from a clone.
 
 ## The reported conclusion
 

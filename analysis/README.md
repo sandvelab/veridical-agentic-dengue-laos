@@ -10,7 +10,7 @@ whole reported analysis. 71 nodes, of which 17 are forks between alternatives.
 
 | In a node | What it is |
 |---|---|
-| `claim.md` | The question. Under `## Children`: whether the children are `sub-analyses` or `alternatives`, and for alternatives which child is the `main-path`. Under `## Answers`: what the node found, with the files it rests on |
+| `claim.md` | The question the node explores: its **question claim**, as distinct from the **result claims** (the statements the analysis ended up supporting) collected in `Human-AI-collaboration/claims/claims.md`. Under `## Children`: whether the children are `sub-analyses` or `alternatives`, and for alternatives which child is the `main-path`. Under `## Answers`: what the node found, with the files it rests on |
 | `run.sh` | The node's main script: a few shell lines calling the children's `run.sh`, then the node's own scripts. Nothing else |
 | `scripts/` | The node's own scripts. `scripts/lib/` holds libraries other scripts import; they are never steps |
 | `results/<combination>/` | What the node produced, per combination of choices. **`main` is the reported analysis**; `…__holdout` is the same analysis on 2010 |

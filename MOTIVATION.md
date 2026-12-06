@@ -10,7 +10,7 @@ An agent makes meticulous recording nearly free, and brings three new risks: a n
 |---|---|
 | 1. The analysis is a tree of questions, not a pipeline of steps | `analysis/04_score/02_aggregate/run.sh` — a fork whose parent calls only the main path, with two complete alternatives beside it |
 | 2. Verification instead of trust | `AI-generated/validation/26-09-05_cleanroom.md` — the whole analysis run from a fresh clone, and what did and did not come back identical |
-| 3. Text is downstream of claims, which are downstream of results | `Human-AI-collaboration/manuscript/26-09-05_illustratingCase_sidecar.md` — every passage of the write-up mapped to the claims it rests on |
+| 3. Text is downstream of result claims, which are downstream of results | `Human-AI-collaboration/manuscript/26-09-05_illustratingCase_sidecar.md` — every passage of the write-up (`26-09-05_illustratingCase.md`, beside it) mapped to the result claims it rests on |
 | 4. Manual editing is made safe rather than forbidden | `.claude/commands/manual-edit.md` — the `_edited` convention; no hand edit to any output was needed in this project |
 | 5. The veridical question is inside the tree, not beside it | `AI-generated/claim-tree/decisions.md` — the 17 judgment calls and how far the conclusion moved under each |
 
@@ -46,9 +46,11 @@ Two relationship types, and only two. *Sub-analyses* decompose a question. *Alte
 
 A failing check is fixed at the cause. Adjusting a check so it passes converts the repository's one honest signal into decoration.
 
-**3 — Text is downstream of claims, which are downstream of results.**
+**3 — Text is downstream of result claims, which are downstream of results.**
 
-Writing happens in two steps. First from results to a **claim collection** in `Human-AI-collaboration/claims/`: short statements, each with an explicit pointer to the stored result that grounds it. Then from the collection to the manuscript.
+The word *claim* does double duty in this setup, and the two senses sit on opposite sides of the results. A node of the tree holds a **question claim** in its `claim.md`: the question that node sets out to explore, which exists before any analysis is run. What the analysis ends up supporting is recorded afterwards as **result claims**: statements, each bound to the result that grounds it. This idea is about the second kind. The full chain is question claim → scripts → results → result claim → text.
+
+Writing happens in two steps. First from results to a **claim collection** in `Human-AI-collaboration/claims/`: short statements, the result claims, each with an explicit pointer to the stored result that grounds it. Then from the collection to the manuscript.
 
 This buys three things. Provenance runs unbroken from a sentence to a command. The set of everything the analysis supports becomes an object you can search and reason over, independent of what reached the paper. And it is the practical control against generated text drifting away from the analysis it describes — a sentence that cannot name the result it rests on does not get written.
 
@@ -62,7 +64,7 @@ So hand edits are a first-class, tracked pipeline step. The agent never overwrit
 
 **5 — The veridical question is inside the tree, not beside it.**
 
-Recording what was done says nothing about whether the conclusion survives doing it reasonably differently, and instability under reasonable alternative choices is the dominant way computational conclusions go wrong. An agent sharpens this from both directions: it makes silent judgment calls fast, and — instrumented — it can traverse the space of those calls more completely and neutrally than a person working under publication pressure.
+Recording what was done says nothing about whether the conclusion survives doing it reasonably differently, and instability under reasonable alternative choices is the dominant way computational conclusions go wrong. Veridical data science (VDS) makes that question part of the analysis, and one of its aims is to avoid over-tuning to a given, static dataset and the over-optimistic conclusion that comes of it. An agent sharpens this from both directions: it makes silent judgment calls fast, and — instrumented — it can traverse the space of those calls more completely and neutrally than a person working under publication pressure.
 
 Here the stability node is an ordinary node in `analysis/`, and it runs the alternatives the main path skipped by calling its siblings' main scripts. Two consequences follow. The veridical work is part of the analysis rather than an exercise appended to it. And the robustness/compute trade-off becomes concrete: cut the stability node under budget and the main path still reproduces the reported result, with the unexecuted alternatives still on record — an absence that is a visible decision instead of a silence.
 
@@ -70,10 +72,10 @@ Here the stability node is an ordinary node in `analysis/`, and it runs the alte
 
 | Piece | Why |
 |---|---|
-| `analysis/` | The tree. It is the project; everything else is in service of it. |
+| `analysis/` | The claim tree: one node per question claim, with the scripts and results that answer it. It is the project; everything else is in service of it. |
 | `environment/` | One main environment for the whole analysis, so a reproducer builds one thing. Node-level overrides exist but each is an exception that has to justify itself. |
-| `Human-AI-collaboration/claims/` | The bridge between results and text (idea 3). |
-| `Human-AI-collaboration/manuscript/` | The article. Downstream of claims, never upstream. |
+| `Human-AI-collaboration/claims/` | The claim collection: the result claims, which are the bridge between results and text (idea 3). |
+| `Human-AI-collaboration/manuscript/` | The write-up: in general a very early first-draft manuscript, assembled from the result claims for the researchers to take further. Downstream of result claims, never upstream. |
 | `Archive/` | Imported source material, never edited, marked `(IS_SHADOW)`. Kept separate so that "what came from outside" is answerable at a glance. |
 | `AI-generated/` | Derived documents — the hierarchical report, the reproducibility report. Regenerable by a recorded recipe, so deletable without loss. |
 | `AI-internal/` | The machinery: scripts, skill references, the task log. |

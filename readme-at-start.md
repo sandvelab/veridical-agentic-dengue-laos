@@ -17,9 +17,10 @@ result — and where the two differ in detail, the appendix is authoritative.
 ### The project
 
 A spatio-temporal model forecasting monthly dengue cases across the provinces of Laos,
-developed by an agentic AI system as autonomously as the setup allows and scored by Chap's own
-cross-validated backtest — **together with the complete record of how it came about**, which is
-the actual object of study. It is the worked case for the manuscript updating *Ten simple
+developed by an agentic AI system as autonomously as the setup allows and scored by the
+cross-validated backtest of Chap, an existing open-source platform for climate-informed
+disease forecasting (`https://chap.dhis2.org`) — **together with the complete record of how it
+came about**, which is the actual object of study. It is the worked case for the manuscript updating *Ten simple
 rules for reproducible computational research* for the age of agentic AI
 (`Archive/case-source-material/reproAgenticAiManuscript.md`). A model that scores well but
 whose development cannot be reconstructed is a failed run of this project.
@@ -53,6 +54,10 @@ history is under *Status* in Appendix B.
 
 ### The result, in four lines
 
+Taken together: **a clear positive conclusion could not be reached.** The model scores ahead
+of the reference, but within what the evaluation cannot separate, and not under every
+reasonable alternative analysis.
+
 - **+0.1485** skill against the reference on development (mean CRPS 18.817 against 22.098) and
   **+0.0868** on 2010, beating both baselines on each — `analysis/results/main/conclusion.json`,
   `analysis/results/main__holdout/conclusion.json`. The reported model is a linear opinion pool.
@@ -77,10 +82,14 @@ The full text, which overrides everything else here, is Appendix D.
 
 ### Where things are — in short
 
-- **The analysis**: `analysis/`, mapped in `analysis/README.md`; browse it as
+- **The analysis** (the claim tree): `analysis/`, mapped in `analysis/README.md`. Each node's
+  `claim.md` holds its **question claim**, the question that node explores. Browse it as
   `AI-generated/claim-tree/README.md`, its 17 judgment calls in `AI-generated/claim-tree/decisions.md`.
-- **The claims**: `Human-AI-collaboration/claims/claims.md` — 48 of them.
-- **The write-up**: `Human-AI-collaboration/manuscript/`, with its provenance sidecar.
+- **The result claims** (the claim collection): `Human-AI-collaboration/claims/claims.md` — 48
+  statements the analysis supports, each bound to the result file that grounds it. These, and
+  not the question claims, are what the write-up is written from.
+- **The write-up**: `Human-AI-collaboration/manuscript/26-09-05_illustratingCase.md`, with its
+  provenance sidecar beside it.
 - **The plan, its ledger and its decision log**: `Human-input/Plans for AI generation/26-08-22_dengueForecastingCase.md`.
 - **What each batch established**: `AI-generated/batch-reports/`.
 - **The checks**: `AI-generated/validation/`; **what does not hold**: §5 of `AI-generated/repro-report/`.

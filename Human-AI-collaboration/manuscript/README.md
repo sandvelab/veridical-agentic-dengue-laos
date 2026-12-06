@@ -1,6 +1,9 @@
 # manuscript
 
-The article. Written from `../claims/claims.md`, never directly from results.
+The write-up. Written from the result claims in `../claims/claims.md`, never directly from
+results. In general what this step produces is a very early first-draft manuscript, for the
+researchers to take further; in this project it is the worked case below, a showcase of that
+text generation.
 
 Alongside each draft:
 

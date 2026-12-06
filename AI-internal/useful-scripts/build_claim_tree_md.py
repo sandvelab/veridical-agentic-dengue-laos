@@ -356,8 +356,10 @@ def _claims_page(tree: Tree, all_claims: list[dict], by_node: dict[str, list[dic
     known = {c["id"] for c in all_claims}
     lines = ["[overview](README.md) / **claims**", "", "# The claim collection", "",
              stamp, "",
-             f"Every statement the analysis supports — {len(all_claims)} of them — each bound "
-             "to the node it rests on and the result files grounding it. Generated from "
+             f"Every statement the analysis supports — {len(all_claims)} **result claims** — each "
+             "bound to the node it rests on and the result files grounding it. A result claim is "
+             "a conclusion drawn from a result; the question each node set out to explore, its "
+             "*question claim*, is on the node's own page. Generated from "
              "[`Human-AI-collaboration/claims/claims.md`](../../Human-AI-collaboration/claims/claims.md), "
              "the collection the manuscript is written from.", "",
              "## Map", "",
@@ -432,23 +434,25 @@ def build_tree_md(root: str | Path = ".", out: str | Path = "AI-generated/claim-
     index = out / "README.md"
     index.write_text("\n".join([
         "# The claim tree", "", stamp, "",
-        "The analysis is a tree of questions. Each node states a **claim** — what it sets out "
-        "to establish — and the **result** it found, and each child answers part of its "
+        "The analysis is a tree of questions. Each node states a **claim** — its *question "
+        "claim*, the question it sets out to explore — and the **result** it found, and each "
+        "child answers part of its "
         f"parent. {len(tree.order)} nodes; {n_alt} of them are forks between alternatives, "
         "where the reported analysis takes the main path and the paths not taken stay in the "
-        f"tree, complete and runnable. {len(all_claims)} claims in the "
-        "[claim collection](claims.md) rest on the nodes.", "",
+        f"tree, complete and runnable. {len(all_claims)} *result claims* — the statements the "
+        "analysis ended up supporting — are in the [claim collection](claims.md), each resting "
+        "on a node.", "",
         "## Three ways in", "",
         f"- **The judgment calls** — [all {n_alt} forks on one page](decisions.md): what each "
         "decides, which way the reported analysis went, and how far the conclusion moved "
         "when it went the other way.",
-        "- **The claims** — [every statement the analysis supports](claims.md), each linked "
+        "- **The result claims** — [every statement the analysis supports](claims.md), each linked "
         "to the node and the result file behind it.",
         "- **The tree** — the diagram and the list below; click down from "
         "[the root node](analysis/README.md).", "",
-        "**How to read a node page.** **Claim:** is the node's question, from its `claim.md`. "
+        "**How to read a node page.** **Claim:** is the node's question claim, from its `claim.md`. "
         "**Result:** is what its analysis found, verbatim from the same file. Then come the "
-        "claims from the collection that rest on the node, its children — *sub-analyses*, "
+        "result claims from the collection that rest on the node, its children — *sub-analyses*, "
         "which all run, or *alternatives*, of which only the **main path** runs in the "
         "reported analysis — and, under *Material*, links into the node's real folder: "
         "`run.sh` (the main script), `scripts/`, `results/` and `provenance/`. A page marked "

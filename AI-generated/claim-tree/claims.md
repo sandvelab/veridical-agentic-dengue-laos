@@ -2,9 +2,9 @@
 
 # The claim collection
 
-> **A snapshot, generated 2026-09-27 from the tree at commit `3d89200`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.
+> **A snapshot, generated 2026-12-06 from the tree at commit `32c83bf`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.
 
-Every statement the analysis supports — 48 of them — each bound to the node it rests on and the result files grounding it. Generated from [`Human-AI-collaboration/claims/claims.md`](../../Human-AI-collaboration/claims/claims.md), the collection the manuscript is written from.
+Every statement the analysis supports — 48 **result claims** — each bound to the node it rests on and the result files grounding it. A result claim is a conclusion drawn from a result; the question each node set out to explore, its *question claim*, is on the node's own page. Generated from [`Human-AI-collaboration/claims/claims.md`](../../Human-AI-collaboration/claims/claims.md), the collection the manuscript is written from.
 
 ## Map
 

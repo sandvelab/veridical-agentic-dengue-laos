@@ -22,10 +22,12 @@ Competing ways of answering this node's claim. The reported analysis takes the *
 - [b_backCast](b_backCast/README.md) — *not taken*  
   Replace the single population snapshot with a per-province, per-year series back-cast from it, so the figure a model divides by is roughly right at both ends of the …
 
+**How much this choice matters.** Taking a path not taken here instead of the main path, with every other choice left alone, moved the reported skill score by at most 0.0138 on the development backtest and 0.0054 on the held-out year — rank 8 and 13 of 17 judgment calls. Bold means larger than the reference model's own re-run spread on that dataset. All 17 side by side: [the judgment calls](../../../decisions.md); source: [`fork_sensitivity_both.csv`](../../../../../analysis/05_stability/results/fork_sensitivity_both.csv).
+
 ## Material
 
 The node's own files: [`claim.md`](../../../../../analysis/02_setup/01_population/claim.md) · [`run.sh`](../../../../../analysis/02_setup/01_population/run.sh).
 
 ---
 
-> **A snapshot, generated 2026-09-27 from the tree at commit `3d89200`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.
+> **A snapshot, generated 2026-12-06 from the tree at commit `32c83bf`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.

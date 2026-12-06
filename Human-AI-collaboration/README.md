@@ -4,15 +4,21 @@ The work product, and the bridge that connects it to the analysis (Rule 9).
 
 | Path | Holds |
 |---|---|
-| `claims/` | The claim collection — every statement the analysis supports, bound to the result grounding it. 48 claims |
-| `manuscript/` | The write-up, written from the claims, with a provenance sidecar mapping each passage to the claims it rests on |
+| `claims/` | The claim collection — every statement the analysis supports, bound to the result grounding it. 48 result claims |
+| `manuscript/` | [The write-up](manuscript/26-09-05_illustratingCase.md), written from the result claims, with a provenance sidecar mapping each passage to the ones it rests on |
 
-The direction is one-way: results → claims → manuscript. Nothing enters the manuscript that
-is not in the claim collection, and no claim exists without a pointer to a stored result.
+The direction is one-way: results → result claims → manuscript. Nothing enters the manuscript
+that is not in the claim collection, and no result claim exists without a pointer to a stored
+result.
+
+**Two kinds of claim.** The claims in this folder are *result claims*: conclusions drawn from
+results, written after the analysis ran. They are not the *question claims* of the analysis
+tree, where each node's `claim.md` holds the question that node sets out to explore, written
+before it ran. The file names differ by one letter: `claim.md` per node, `claims.md` here.
 
 ## Reading it
 
-**A claim** is a short block in [`claims/claims.md`](claims/claims.md):
+**A result claim** is a short block in [`claims/claims.md`](claims/claims.md):
 
 ```
 ## C6

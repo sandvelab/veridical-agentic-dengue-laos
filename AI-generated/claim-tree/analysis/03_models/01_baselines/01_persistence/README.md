@@ -47,10 +47,12 @@ Competing ways of answering this node's claim. The reported analysis takes the *
 - [b_negBinomialFloor](b_negBinomialFloor/README.md) — *not taken*  
   Wrap the persistence point in a negative binomial whose mean is the last observation and whose dispersion is fitted from recent observations, with a small floor on the …
 
+**How much this choice matters.** Taking a path not taken here instead of the main path, with every other choice left alone, moved the reported skill score by at most **0.0279** on the development backtest and 0.0092 on the held-out year — rank 5 and 7 of 17 judgment calls. Bold means larger than the reference model's own re-run spread on that dataset. All 17 side by side: [the judgment calls](../../../../decisions.md); source: [`fork_sensitivity_both.csv`](../../../../../../analysis/05_stability/results/fork_sensitivity_both.csv).
+
 ## Material
 
 The node's own files: [`claim.md`](../../../../../../analysis/03_models/01_baselines/01_persistence/claim.md) · [`run.sh`](../../../../../../analysis/03_models/01_baselines/01_persistence/run.sh).
 
 ---
 
-> **A snapshot, generated 2026-09-27 from the tree at commit `3d89200`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.
+> **A snapshot, generated 2026-12-06 from the tree at commit `32c83bf`.** Everything here is derived from files the repository versions and regenerates in seconds with `.venv/bin/python AI-internal/useful-scripts/build_claim_tree_md.py` (or `/hierarchical-report`). If the tree has changed since that commit, rebuild rather than trust this copy; never hand-edit.

@@ -9,9 +9,9 @@ wrong.
 
 | To see | Open |
 |---|---|
-| The tree, browsable on GitHub: one page per node, claim then result | [`claim-tree/`](claim-tree/README.md) |
+| The tree, browsable on GitHub: one page per node, its question claim and then what it found | [`claim-tree/`](claim-tree/README.md) |
 | The 17 judgment calls on one page, and how far each moved the conclusion | [`claim-tree/decisions.md`](claim-tree/decisions.md) |
-| Every claim, linked to its node and the result behind it | [`claim-tree/claims.md`](claim-tree/claims.md) |
+| Every result claim (each statement the analysis supports), linked to its node and the result behind it | [`claim-tree/claims.md`](claim-tree/claims.md) |
 | What exists, how it is tracked, and — in §5 — what does not hold | [`repro-report/`](repro-report/26-09-05_reproducibilityReport.md) |
 | Whether the method did what it claims: clean-room runs, the outsider check | [`validation/`](validation/README.md) |
 | What each batch of work established, a paragraph each | [`batch-reports/`](batch-reports/README.md) |
@@ -53,7 +53,8 @@ them, not because they are disposable.
 - `claim-tree/` — the tree as linked Markdown, for reading on the repository host, which
   renders Markdown and Mermaid but shows HTML as source: an overview with a diagram of every
   node, one page per node laid out as **Claim:** and **Result:** with links into the node's
-  real files, the claim collection with a map of which node each claim rests on, and the
+  real files (the **Claim:** there is the node's question claim), the claim collection with a
+  map of which node each result claim rests on, and the
   judgment calls with each fork's effect on the conclusion as `05_stability` recorded it. A
   dated snapshot, committed, stamped with the commit it was built from.
 - `hierarchical-report/` — the linked drill-down over the claim tree (Rule 8). The tree
