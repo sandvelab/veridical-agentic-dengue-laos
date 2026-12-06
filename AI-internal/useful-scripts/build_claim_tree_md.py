@@ -15,10 +15,16 @@ files. So this writes, under `AI-generated/claim-tree/`:
   clicking down through folders.
 - `claims.md` — the claim collection, each claim linked to its node and its grounds,
   with a Mermaid map of which node each claim rests on and which claims cite others.
+- `decisions.md` — the judgment calls: one row per alternatives node, giving its
+  question, the main path, the paths not taken, and how far switching it alone moved
+  the reported conclusion on each dataset, as `05_stability` recorded it. The same
+  figures appear on each fork's own page.
 
 Presentation only: it reads `claim.md` files and the claim collection through the
 HTML builder's own parsing, so the two views cannot disagree about what a node says,
-and it computes nothing. Generated — never hand-edit the output.
+and it computes nothing — the fork effects are displayed from
+`analysis/05_stability/results/fork_sensitivity_both.csv` and the noise bands from the
+two `distribution` files, as written. Generated — never hand-edit the output.
 
 Dual interface:
     API:  build_tree_md(root=".", out="AI-generated/claim-tree") -> Path
@@ -27,6 +33,7 @@ Dual interface:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 import shutil
@@ -99,6 +106,47 @@ class Tree:
         return [c.relative_to(self.root).as_posix() for c in self.info[rel]["children"]]
 
 
+STABILITY = "analysis/05_stability/results"
+FORK_EFFECTS = f"{STABILITY}/fork_sensitivity_both.csv"
+KIND_LABEL = {  # the stability manifest's `kind` column, in words
+    "setup": "the data every model faces",
+    "baseline": "how a required baseline is built",
+    "family": "which model family is ours",
+    "candidate": "inside one of our model families",
+    "scoring": "how the answer is scored",
+}
+
+
+class Effects:
+    """How far each fork moved the conclusion, as `05_stability` wrote it. Read, not computed."""
+
+    def __init__(self, root: Path):
+        self.rows: dict[str, dict] = {}
+        self.band: dict[str, float | None] = {"development": None, "holdout": None}
+        p = root / FORK_EFFECTS
+        if p.is_file():
+            with p.open(newline="") as f:
+                self.rows = {r["fork"]: r for r in csv.DictReader(f)}
+        for ds, name in (("development", "distribution.json"),
+                         ("holdout", "holdout_distribution.json")):
+            q = root / STABILITY / name
+            if q.is_file():
+                self.band[ds] = json.loads(q.read_text()).get(
+                    "reference_noise_band", {}).get("skill_band")
+
+    def get(self, fork: str) -> dict | None:
+        return self.rows.get(fork)
+
+    @staticmethod
+    def move(row: dict, ds: str) -> str:
+        """The largest move in skill on one dataset, bold when it clears that dataset's band."""
+        v = row.get(f"{ds}_largest_abs_delta_skill", "")
+        if v == "":
+            return "—"
+        text = f"{float(v):.4f}"
+        return f"**{text}**" if row.get(f"{ds}_moves_more_than_noise") == "True" else text
+
+
 def _stamp(today: str, commit: str) -> str:
     return (f"> **A snapshot, generated {today} from the tree at commit `{commit}`.** "
             f"Everything here is derived from files the repository versions and regenerates "
@@ -107,7 +155,7 @@ def _stamp(today: str, commit: str) -> str:
 
 
 def _node_page(tree: Tree, rel: str, out: Path, by_node: dict[str, list[dict]],
-               stamp: str) -> None:
+               stamp: str, effects: Effects) -> None:
     info = tree.info[rel]
     depth = len(Path(rel).parts)
     to_mirror = "../" * depth
@@ -153,6 +201,19 @@ def _node_page(tree: Tree, rel: str, out: Path, by_node: dict[str, list[dict]],
             lines.append(f"- [{name}]({name}/README.md){tag}{ntag}  ")
             lines.append(f"  {_one_line(tree.info[k]['claim'])}")
         lines.append("")
+        eff = effects.get(rel) if kind == "alternatives" else None
+        if eff:
+            lines += [
+                "**How much this choice matters.** Taking a path not taken here instead of the "
+                "main path, with every other choice left alone, moved the reported skill score "
+                f"by at most {Effects.move(eff, 'development')} on the development backtest and "
+                f"{Effects.move(eff, 'holdout')} on the held-out year — rank "
+                f"{int(float(eff['development_sensitivity_rank']))} and "
+                f"{int(float(eff['holdout_sensitivity_rank']))} of {len(effects.rows)} judgment "
+                "calls. Bold means larger than the reference model's own re-run spread on that "
+                f"dataset. All {len(effects.rows)} side by side: [the judgment calls]"
+                f"({to_mirror}decisions.md); source: [`{Path(FORK_EFFECTS).name}`]"
+                f"({to_repo}{FORK_EFFECTS}).", ""]
 
     node = tree.root / rel
     material = [f"[`claim.md`]({to_repo}{rel}/claim.md)"]
@@ -230,6 +291,65 @@ def _tree_list(tree: Tree, by_node: dict[str, list[dict]]) -> list[str]:
     return lines
 
 
+def _decisions_page(tree: Tree, effects: Effects, by_node: dict[str, list[dict]],
+                    stamp: str) -> list[str]:
+    forks = [r for r in tree.order if tree.info[r]["kind"] == "alternatives"]
+    rank = {}
+    for r in forks:
+        e = effects.get(r)
+        rank[r] = float(e["development_sensitivity_rank"]) if e else float("inf")
+    forks.sort(key=lambda r: (rank[r], tree.order.index(r)))
+    band = effects.band
+
+    def fmt(v):
+        return f"{v:.4f}" if isinstance(v, (int, float)) else "—"
+
+    lines = ["[overview](README.md) / **judgment calls**", "", "# The judgment calls", "",
+             stamp, "",
+             f"Every judgment call this analysis made where another choice was also defensible "
+             f"is an **alternatives node** in the tree — {len(forks)} of them. Each row below is "
+             "one: the question it answers, the child the reported analysis takes (the **main "
+             "path**), the children it does not take, and how far the reported conclusion moved "
+             "when that one fork was switched to a path not taken, everything else left "
+             "alone.", "",
+             "**How to read the two right-hand columns.** The conclusion is a skill score "
+             "against the reference model, `1 − CRPS_ours / CRPS_reference`. Each figure is "
+             "the largest change in that score over the fork's paths not taken. **Bold** means "
+             "larger than the spread of our skill score against the reference model's own "
+             f"unseeded re-runs — {fmt(band['development'])} on development, "
+             f"{fmt(band['holdout'])} on the held-out year — so a figure not in bold has not "
+             "been shown to move the conclusion at all. That band is itself one draw of an "
+             "unseeded model ([C4](claims.md#c4)), and fork effects do not add up when two are "
+             "switched together ([C7](claims.md#c7)). Rows are in order of effect on "
+             "development.", "",
+             "Why each main path was chosen, and who chose it, is in each fork's `claim.md` "
+             "and in the plan's decision log (§4b of "
+             "[the plan](../../Human-input/Plans%20for%20AI%20generation/"
+             "26-08-22_dengueForecastingCase.md)).", "",
+             "| # | Judgment call | Kind | The question | Main path | Not taken "
+             "| Moves skill, development | Moves skill, 2010 |",
+             "|---|---|---|---|---|---|---|---|"]
+    for i, r in enumerate(forks, 1):
+        info = tree.info[r]
+        kids = [Path(k).name for k in tree.children(r)]
+        main = info["main_path"] or "—"
+        others = ", ".join(f"`{k}`" for k in kids if k != main) or "—"
+        e = effects.get(r)
+        kind = KIND_LABEL.get(e["kind"], e["kind"]) if e else "—"
+        dev = Effects.move(e, "development") if e else "—"
+        hold = Effects.move(e, "holdout") if e else "—"
+        question = _one_line(info["claim"], 150).replace("|", "\\|")
+        cl = by_node.get(r, [])
+        ctag = (" · " + ", ".join(f"[{c['id']}](claims.md#{c['id'].lower()})" for c in cl)
+                if cl else "")
+        lines.append(f"| {i} | [`{r.removeprefix('analysis/')}`]({r}/README.md){ctag} | {kind} "
+                     f"| {question} | `{main}` | {others} | {dev} | {hold} |")
+    lines += ["", f"Source: [`{FORK_EFFECTS}`](../../{FORK_EFFECTS}), written by "
+              "`analysis/05_stability`; the question and the children are each fork's own "
+              "`claim.md`.", "", "---", "", stamp, ""]
+    return lines
+
+
 def _claims_page(tree: Tree, all_claims: list[dict], by_node: dict[str, list[dict]],
                  stamp: str) -> list[str]:
     node_ids = {rel: f"s{i}" for i, rel in enumerate(r for r in tree.order if r in by_node)}
@@ -302,9 +422,11 @@ def build_tree_md(root: str | Path = ".", out: str | Path = "AI-generated/claim-
 
     today, commit = date.today().isoformat(), _commit(root)
     stamp = _stamp(today, commit)
+    effects = Effects(root)
     for rel in tree.order:
-        _node_page(tree, rel, out, by_node, stamp)
+        _node_page(tree, rel, out, by_node, stamp, effects)
     (out / "claims.md").write_text("\n".join(_claims_page(tree, all_claims, by_node, stamp)))
+    (out / "decisions.md").write_text("\n".join(_decisions_page(tree, effects, by_node, stamp)))
 
     n_alt = sum(1 for r in tree.order if tree.info[r]["kind"] == "alternatives")
     index = out / "README.md"
@@ -316,10 +438,24 @@ def build_tree_md(root: str | Path = ".", out: str | Path = "AI-generated/claim-
         "where the reported analysis takes the main path and the paths not taken stay in the "
         f"tree, complete and runnable. {len(all_claims)} claims in the "
         "[claim collection](claims.md) rest on the nodes.", "",
-        "**Ways in:** click down from [the root node](analysis/README.md), start from a "
-        "claim in [the claim collection](claims.md), or use the list below. To descend a "
-        "reported number to the per-cell scores it averages, build the HTML report "
-        "(`/hierarchical-report`) and open `AI-generated/hierarchical-report/index.html`.", "",
+        "## Three ways in", "",
+        f"- **The judgment calls** — [all {n_alt} forks on one page](decisions.md): what each "
+        "decides, which way the reported analysis went, and how far the conclusion moved "
+        "when it went the other way.",
+        "- **The claims** — [every statement the analysis supports](claims.md), each linked "
+        "to the node and the result file behind it.",
+        "- **The tree** — the diagram and the list below; click down from "
+        "[the root node](analysis/README.md).", "",
+        "**How to read a node page.** **Claim:** is the node's question, from its `claim.md`. "
+        "**Result:** is what its analysis found, verbatim from the same file. Then come the "
+        "claims from the collection that rest on the node, its children — *sub-analyses*, "
+        "which all run, or *alternatives*, of which only the **main path** runs in the "
+        "reported analysis — and, under *Material*, links into the node's real folder: "
+        "`run.sh` (the main script), `scripts/`, `results/` and `provenance/`. A page marked "
+        "*on a path not taken* is complete and was run by the stability analysis, but is not "
+        "part of the reported result.", "",
+        "To descend a reported number to the per-cell scores it averages, open the HTML "
+        "report, `AI-generated/hierarchical-report/index.html`, from a clone.", "",
         *_headline(root),
         "## The tree", "",
         "Solid arrows are the path the reported analysis takes; dashed boxes are paths not "

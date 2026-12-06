@@ -2,6 +2,20 @@
 
 `README.md` says what is here. `readme-at-start.md` says what the particular project is. This file says **why the setup has the shape it has**, what each part is for, and how the whole thing is supposed to behave. Read it once before starting, and again whenever the structure feels like an obstacle — usually that means a decision recorded here is doing work you have not noticed yet.
 
+## In brief
+
+An agent makes meticulous recording nearly free, and brings three new risks: a number carried in its own context leaves a chain that is broken on disk while reading as complete; a fast search over many analyses is where a proxy target and the real objective come apart; and a standing instruction can be dropped silently late in a long session. Five ideas answer them, and each can be seen working in this repository:
+
+| Idea | See it in this repository |
+|---|---|
+| 1. The analysis is a tree of questions, not a pipeline of steps | `analysis/04_score/02_aggregate/run.sh` — a fork whose parent calls only the main path, with two complete alternatives beside it |
+| 2. Verification instead of trust | `AI-generated/validation/26-09-05_cleanroom.md` — the whole analysis run from a fresh clone, and what did and did not come back identical |
+| 3. Text is downstream of claims, which are downstream of results | `Human-AI-collaboration/manuscript/26-09-05_illustratingCase_sidecar.md` — every passage of the write-up mapped to the claims it rests on |
+| 4. Manual editing is made safe rather than forbidden | `.claude/commands/manual-edit.md` — the `_edited` convention; no hand edit to any output was needed in this project |
+| 5. The veridical question is inside the tree, not beside it | `AI-generated/claim-tree/decisions.md` — the 17 judgment calls and how far the conclusion moved under each |
+
+The rest of this file gives the argument for each, what every part of the repository is for, and what has to stay true.
+
 ## The problem this shape answers
 
 Reproducibility has always been less a knowledge problem than an effort problem. What to record has been understood for a long time; recording it while the work is underway costs care and time that a researcher under deadline does not have, which is why guidance in this area has traditionally paired each requirement with a modest minimum — do at least this much.

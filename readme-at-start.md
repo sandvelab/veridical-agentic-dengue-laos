@@ -6,9 +6,94 @@ project is. When it stops matching reality it is worse than nothing.
 Then read `AGENTS.md` — the standing instructions, and the single source of truth for how
 work is done here.
 
+**The first part of this file is a summary.** The appendix after it is the full record — every
+setting with its reasoning, the five things that must not happen, and the state of every
+result — and where the two differ in detail, the appendix is authoritative.
+
 ---
 
-## The project
+## In brief
+
+### The project
+
+A spatio-temporal model forecasting monthly dengue cases across the provinces of Laos,
+developed by an agentic AI system as autonomously as the setup allows and scored by Chap's own
+cross-validated backtest — **together with the complete record of how it came about**, which is
+the actual object of study. It is the worked case for the manuscript updating *Ten simple
+rules for reproducible computational research* for the age of agentic AI
+(`Archive/case-source-material/reproAgenticAiManuscript.md`). A model that scores well but
+whose development cannot be reconstructed is a failed run of this project.
+
+### Where it stands
+
+**Finished and public** since 2026-09-07, at `github.com/sandvelab/veridical-agentic-dengue-laos`.
+The analysis, the held-out year, the external check, the claim collection, the write-up, the
+reproducibility report and the release are all done, and the plan's batch ledger has no open
+row. **One step is left and it is the human's**: a citable snapshot with a persistent
+identifier, which needs an account the agent does not have (Appendix E). The batch-by-batch
+history is under *Status* in Appendix B.
+
+### At a glance
+
+| Setting | Value |
+|---|---|
+| Data | `chap_LAO_admin1_monthly.csv`, `dhis2/climate-health-data` at commit `af362d52`: monthly dengue counts, 18 provinces, 1998–2010, with rainfall, temperature, humidity and population |
+| Development period | 1998-01 to 2009-12 — the only file development ever saw |
+| Held-out year | 2010, cut off before any work began and **opened once**, in batch 16, on a set of analyses frozen beforehand |
+| Evaluation | `chap eval`: 3-month horizon, 8 splits, stride 3, refit once (4 splits on the held-out year). Mean CRPS over **16 provinces, 371 cells** |
+| Reported conclusion | a skill score against the reference model, `1 − CRPS_ours / CRPS_reference`, computed per analysis by `analysis/scripts/conclude.py`, with coverage beside it |
+| Reference model | WHO EWARS-csd at its own defaults, pinned by image digest, **unseeded**, run four times |
+| Required baselines | persistence and seasonal climatology |
+| Analysis environment | `environment/` — CPython 3.13.0, `chap-core` 2.1.0, a 174-package lockfile |
+| Machinery environment | `.venv/bin/python` — runs `AI-internal/useful-scripts/` only |
+| Randomness | one project seed, declared once in the settings table of Appendix C and read from there by `analysis/scripts/lib/project_seed.py`; every component seed is derived from it |
+| Tracking level | **full** — this project is about tracking |
+| Stability budget | 12 hours; 32 analyses — every fork taken alone, then eight pairs chosen by a rule fixed in advance — ran in 3.66 h on development and 2.39 h on 2010; nothing cut |
+| Storage | not a constraint (human-set) |
+
+### The result, in four lines
+
+- **+0.1485** skill against the reference on development (mean CRPS 18.817 against 22.098) and
+  **+0.0868** on 2010, beating both baselines on each — `analysis/results/main/conclusion.json`,
+  `analysis/results/main__holdout/conclusion.json`. The reported model is a linear opinion pool.
+- Across the 32 analyses: **−0.0724 to +0.2320** on development (13th of 32) and **−0.5038 to
+  +0.2026** on 2010 (18th) — `analysis/05_stability/results/distribution.json`,
+  `holdout_distribution.json`. The model family matters; the choices inside a family mostly do not.
+- The development-to-2010 drop replicates on Thailand and Vietnam —
+  `analysis/06_external/results/external_vs_laos.json`.
+- Nothing reaches statistical significance and nothing claims to; the reference model's own
+  re-run spread is the floor on what the backtest can attribute to a model.
+
+### What must not happen — in short
+
+The full text, which overrides everything else here, is Appendix D.
+
+1. The held-out year is opened once, and nothing is added, dropped, re-tuned or re-run after a
+   held-out number has been seen.
+2. No number reaches a claim except through a file.
+3. Every judgment call is an alternatives node or a logged decision, with its agency.
+4. Failures are kept.
+5. Chap runs locally, from a pinned version.
+
+### Where things are — in short
+
+- **The analysis**: `analysis/`, mapped in `analysis/README.md`; browse it as
+  `AI-generated/claim-tree/README.md`, its 17 judgment calls in `AI-generated/claim-tree/decisions.md`.
+- **The claims**: `Human-AI-collaboration/claims/claims.md` — 48 of them.
+- **The write-up**: `Human-AI-collaboration/manuscript/`, with its provenance sidecar.
+- **The plan, its ledger and its decision log**: `Human-input/Plans for AI generation/26-08-22_dengueForecastingCase.md`.
+- **What each batch established**: `AI-generated/batch-reports/`.
+- **The checks**: `AI-generated/validation/`; **what does not hold**: §5 of `AI-generated/repro-report/`.
+- **Imported material**: `Archive/`, never edited.
+
+Appendix F gives each of these in detail. How to work here is Appendix G; what has to stay
+true, Appendix H.
+
+---
+
+# Appendix — the full record
+
+## A. The project
 
 **Develop, as autonomously as the setup allows, a spatio-temporal model that forecasts
 monthly dengue case counts across the provinces of Laos, and make it perform decently under
@@ -32,7 +117,7 @@ section is currently unwritten. The project also belongs to the TrustAgentic pro
 (`trustAgenticProposal.md`), which asks how far an agentic system gets on a real,
 representative research problem, and where it fails.
 
-## The article
+## B. The article
 
 - **Target venue**: ***PLoS Computational Biology*** (human-set, 2026-08-31). The manuscript
   this case serves updates Sandve et al., *PLoS Comput Biol* 9(10): e1003285 (2013), which
@@ -43,7 +128,7 @@ representative research problem, and where it fails.
   `Human-input/Plans for AI generation/26-08-22_dengueForecastingCase.md`. It carries the
   batch ledger; `/do` runs the next open batch and stops.
 
-## Settings this project has fixed
+## C. Settings this project has fixed
 
 | Setting | Value |
 |---|---|
@@ -71,7 +156,7 @@ representative research problem, and where it fails.
 | Backtest scheme (`n-periods`, `n-splits`, `stride`) | **Development: 3, 8, 3** (`n-retrain` 1) — evaluates 2008-01 to 2009-12 from a training set ending 2007-12. **Phase E: 3, 4, 3** on the full file — evaluates exactly 2010. Fixed in batch 3; it does not move, because a horizon changed midway makes every earlier number incomparable. Verified against chap-core's own splitter in `analysis/01_data/02_characterise/results/split_schedule.csv`. |
 | Git remote | **`github.com/sandvelab/veridical-agentic-dengue-laos`** (human-set, 2026-08-31, reversing the earlier position that none was to be created). **Created public and pushed on 2026-09-07, batch 33** — `main` at `8690d0a` and batch 21's unmerged `greedy` at `6bfeecf` — as the last step of the release, after the secrets and data-permission scan, `/validate cleanroom`, `/validate outsider` and both generated reports, because a release that pushes before its own scan has not run its scan. The scan was re-run once more on the commit actually pushed, the earlier pair having read a tree without the licence files. The agent asked before the push. Feasible as measured, and remeasured on 2026-09-05 because both figures had grown: `.git` is **189 MB** and the largest tracked file is **41.8 MB**, one of the external check's Thai NetCDF evaluations — Thailand carries 76 provinces against Laos's 16. Inside GitHub's 50 MB advisory threshold and well inside its 100 MB limit. The working tree is 2.6 GB. |
 
-## What must not happen
+## D. What must not happen
 
 These override everything else here.
 
@@ -108,7 +193,7 @@ These override everything else here.
 5. **Chap runs locally, from a pinned version** — not against a hosted service. If a local
    install proves genuinely impossible, stop and report rather than switching.
 
-## Left to the human, not to the agent
+## E. Left to the human, not to the agent
 
 Anything that spends real money; abandoning the local Chap install for a hosted service; any
 change to the success criterion or to the five points above. **Creating the remote is no
@@ -126,7 +211,7 @@ afterwards, and batch 19 labels it `agent-autonomous` rather than jointly held; 
 **`analysis/run.sh` is not split**, so it reproduces both distributions and the clean-room
 check in batch 18 is a six-hour run. Both human-set, 2026-08-31, on batch 16's questions.
 
-## Where things are
+## F. Where things are
 
 - The analysis is a tree of questions under `analysis/`. Start at
   `AI-generated/claim-tree/README.md` (Markdown, for browsing on GitHub — row 35),
@@ -323,7 +408,7 @@ check in batch 18 is a six-hour run. Both human-set, 2026-08-31, on batch 16's q
 - Everything the analysis supports is in `Human-AI-collaboration/claims/claims.md` — **48 claims**; batch 20 added six, which are the external check's — the drop replicating in two more countries, the country the model was developed on scoring highest, what the backtest can resolve being a property of the country, the over-dispersion travelling, two of the three schema errors being the harmonisation's rather than Laos's, and the cost model's total being wrong in the one place it was tested against a dataset it had not been measured on; batch 28 added the two that are not phase A–E's own: the pool rebuilt independently on the held-out year, and how much of the perturbation set that second path can reach. Batch 19 added the forty-eighth, from its outsider check: that the margin the evaluation cannot separate is the usual case rather than the exception — five of the six reported comparisons against the reference sit below the project's own 1.03-standard-error line, the held-out headline among them. Batch 15 wrote the first twelve, all of them phase D's; batch 16 added nine, all of them phase E's; and **batch 17 added eighteen**, which are the phase-A, -B and -C half the file had been missing — the development headline and what its margin cannot separate, the reference model's own re-run floor, what pooling bought and what fitting its weights cost, the family that never beat the reference, three statements in the dataset's schema that do not describe the file, and the determinism of every model we wrote. **A claim may state what follows trivially from the figures it cites — a ratio, a ranking — and may not state anything that needed a step nobody ran** (human-set, 2026-08-31, settling batch 17's question). So the paired margin is reported as 3.282 CRPS against a split-clustered standard error of 1.726 *and* as the 1.90 standard errors that quotient makes it.
 - Nothing enters the manuscript that is not in that file.
 
-## How to work here
+## G. How to work here
 
 - **Bring source material in**: place it in `Archive/`, marked `(IS_SHADOW)` on line 2,
   with a `provenance.md` beside it. Never edit it in place.
@@ -333,7 +418,7 @@ check in batch 18 is a six-hour run. Both human-set, 2026-08-31, on batch 16's q
 - **Before release**: `/validate cleanroom`, `/validate outsider`, `/hierarchical-report`,
   `/repro-report`, `/release`.
 
-## What has to stay true
+## H. What has to stay true
 
 1. `analysis/run.sh` reproduces the reported analysis from a clean environment — and, since
    batch 15, the whole perturbation set with it, and since batch 16 the same set on the

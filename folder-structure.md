@@ -31,14 +31,18 @@ What each directory is for, and the one rule that governs it. Create every folde
 │   ├── sibling-datasets/   Thailand and Vietnam, same commit — the external check's data
 │   └── plan-as-delivered/  the plan before any of it had been run
 ├── AI-generated/           derived documents — regenerable, therefore deletable
-│   ├── batch-reports/      one per executed batch — the exception: not regenerable
-│   ├── chap-reconnaissance/  what the pinned platform is and does
-│   ├── method-reconnaissance/  what the reference model scores and costs, and what else the library holds
-│   ├── vertical-slice/     the first model end to end, before the tree existed
+│   ├── claim-tree/         the tree as linked Markdown, its claims and its judgment calls
+│   ├── hierarchical-report/  the HTML drill-down, tree to per-cell score (Rule 8)
+│   ├── repro-report/       the closing reproducibility report
+│   ├── release/            Rule 10's safety scan and manifest
 │   ├── validation/         what /validate cleanroom and /validate outsider found
 │   ├── determinism-checks/ Rule 6: our models run twice and diffed
-│   ├── hierarchical-report/
-│   └── reproducibility-report/
+│   ├── batch-reports/      one per executed batch — the exception: not regenerable
+│   ├── plan-drift/         how far the plan moved from the plan as delivered
+│   ├── candidate-forks/    phase C's selection tables and promotion rules
+│   ├── chap-reconnaissance/  what the pinned platform is and does
+│   ├── method-reconnaissance/  what the reference model scores and costs, and what else the library holds
+│   └── vertical-slice/     the first model end to end, before the tree existed
 ├── AI-internal/
 │   ├── useful-scripts/     node.py · check_invariants.py · claims.py ·
 │   │                       build_hierarchical_report.py · verify_model_determinism.sh
@@ -70,6 +74,8 @@ What each directory is for, and the one rule that governs it. Create every folde
 
 ## Node directories
 
-Named `NN_shortName`, numbered in the order the parent runs them. Each holds `claim.md`,
-`run.sh`, `scripts/`, `results/`, `provenance/`, and `env/` only where it overrides the main
-environment.
+Named by the relation they stand in to their siblings: **sub-analyses** children are
+numbered, `NN_shortName`, in the order the parent runs them; **alternatives** children are
+lettered, `a_shortName`, `b_shortName`, because they are mutually exclusive and only the main
+path runs. Each holds `claim.md`, `run.sh`, `scripts/`, `results/`, `provenance/`, and `env/`
+only where it overrides the main environment. `analysis/README.md` describes every node.

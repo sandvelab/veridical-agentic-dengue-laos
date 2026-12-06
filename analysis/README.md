@@ -1,6 +1,56 @@
 # analysis — the claim tree
 
-This is the project. Everything else in the repository is in service of it.
+This is the project. Everything else in the repository is in service of it: **every script
+that computes a reported result is in a node here**, and `bash analysis/run.sh` reproduces the
+whole reported analysis. 71 nodes, of which 17 are forks between alternatives.
+
+## In brief
+
+**Each folder is a node**: one question, the analysis that addresses it, and what it found.
+
+| In a node | What it is |
+|---|---|
+| `claim.md` | The question. Under `## Children`: whether the children are `sub-analyses` or `alternatives`, and for alternatives which child is the `main-path`. Under `## Answers`: what the node found, with the files it rests on |
+| `run.sh` | The node's main script: a few shell lines calling the children's `run.sh`, then the node's own scripts. Nothing else |
+| `scripts/` | The node's own scripts. `scripts/lib/` holds libraries other scripts import; they are never steps |
+| `results/<combination>/` | What the node produced, per combination of choices. **`main` is the reported analysis**; `…__holdout` is the same analysis on 2010 |
+| `provenance/` | One record per script: its digest, invocation, inputs, environment, seed and commit, and what it established |
+
+**How to read the names.** Numbered children, `01_…`, are **sub-analyses**: every one runs, in
+that order. Lettered children, `a_…`, `b_…`, are **alternatives**: only the one `claim.md`
+names as `main-path` runs in the reported analysis, and its parent's `run.sh` is a single line
+calling it. The others are complete and runnable, and `05_stability` runs them.
+
+**The six parts, and what to open first in each.**
+
+| Node | Its question | Open first |
+|---|---|---|
+| `01_data` | What does the dataset contain, and which part of it may development see? | `01_partition/` — the held-out year cut off and the cut verified byte for byte |
+| `02_setup` | What dataset and evaluation setting does every model face? | its four forks: population, training window, provinces, retraining |
+| `03_models` | What forecast does each model make? | `03_candidate/claim.md` — the model-family fork; `c_ensemble` is the reported model |
+| `04_score` | What do the per-cell scores say, and can the comparison separate the models? | `02_aggregate/` (how the headline mean is weighted) and `03_compare/` |
+| `05_stability` | How far does the conclusion survive the paths not taken? | `results/distribution.json` and `results/fig_skill_distribution.png` |
+| `06_external` | Does the model hold on Thailand and Vietnam? | `results/external_vs_laos.json` |
+
+The root's own script, `scripts/conclude.py`, runs last and writes
+`results/<combination>/conclusion.json` — the only place the conclusion is stated.
+
+**How the paths not taken are run without touching the main path.** Every node below `01_data`
+reads and writes under `results/$COMBO/`. `analysis/run.sh` leaves `COMBO` unset, so it is
+`main`; the stability node sets it to a name such as `aggregate_caseWeighted` and runs the
+tree's own scripts with the moved child in place of the main one. One code path serves both
+(Appendix B).
+
+**To browse rather than read folders**, use the Markdown mirror,
+[`AI-generated/claim-tree/`](../AI-generated/claim-tree/README.md) — one page per node with its
+claim and result — and [the judgment calls](../AI-generated/claim-tree/decisions.md), all 17
+forks on one page with how far each moved the conclusion.
+
+---
+
+# Appendix
+
+## A. The rules the tree keeps
 
 Each node is an **analytical aim** — a question to be explored — with the analysis that
 addresses it. `analysis/` is the root node; children are subdirectories. The two
@@ -19,7 +69,7 @@ Never create or rewire nodes by hand:
 .venv/bin/python AI-internal/useful-scripts/node.py new analysis 01_prepare --claim "…"
 ```
 
-## How a combination reaches every node
+## B. How a combination reaches every node
 
 Every node below `01_data` reads its inputs from and writes its outputs to
 `results/$COMBO/`, where `COMBO` is an environment variable naming one combination of
@@ -40,7 +90,7 @@ combination, and always recorded in the file that reports it (`input_from_combo`
 so **the reported analysis inherits nothing**: a missing input there is an error, not a
 substitution. `analysis/scripts/lib/combos.py` is the whole mechanism.
 
-## Currently here
+## C. Node by node
 
 - **`01_data`** (sub-analyses) — what the dataset contains, and on what part of it
   development may happen.
@@ -227,6 +277,8 @@ substitution. `analysis/scripts/lib/combos.py` is the whole mechanism.
   second invocation — there was no development against these files for a seal to protect,
   and a skipped row is what stopped `analysis/run.sh` reproducing phase E from cold in
   batch 18. Added in batch 20.
+
+## D. Why the held-out year has no node of its own
 
 The tree gained no node in batch 16. An earlier note here reserved `06_holdout` for it; the
 holdout turned out not to be a separate question but the same one — how far the conclusion

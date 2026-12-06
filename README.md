@@ -1,76 +1,203 @@
 # Autonomously developed dengue forecasting for Laos, veridically
 
-A spatio-temporal model forecasting monthly dengue case counts across the provinces of
-Laos, developed by an agentic AI system as autonomously as the setup allows, and evaluated
-by Chap's own cross-validated backtest — **together with the complete record of how it
-came about**: every execution, environment, judgment call and rejected alternative, and how
-far the conclusion survives the alternatives.
+The worked case for *Ten simple rules for reproducible computational research in the age of
+agentic AI* — the setup that paper proposes, carried out by an agentic AI system on a real
+research problem, and published whole. **The point is the way of working; the forecast is the
+illustration.** The problem is forecasting monthly dengue cases across the provinces of Laos;
+what is shown is a tree of claims and judgment calls, a provenance chain from every number to
+the command that produced it, a stability analysis over the paths not taken, and a write-up
+assembled from claims rather than from memory.
 
-**The point of this repository is the way of working, not the forecast.** The dengue case
-is a worked illustration: a real, representative research problem, carried through so that
-the setup around it — the tree of claims, the recorded judgment calls, the stability
-analysis, the provenance chain — can be shown doing its job. What the case concludes is
-reported for concreteness, as an example of the kind of qualified conclusion such a setup
-produces.
+The project is finished and this is its public release (2026-09-07).
 
-**The project is finished and this is its public release** (2026-09-07). The analysis has
-run, the held-out year has been opened and scored, the external check on two further
-countries has run, and the write-up is done. Everything below is browsable here on GitHub.
+**The first part of this page is a summary to read in about ten minutes; it ends in a guided
+tour of seven stops, each pairing an overview with one concrete detail to open.** The appendix
+below it holds the full description, for when you want it.
 
-**This repository holds far more detail than any page of it can explain**: every node,
-result, judgment call and the reasoning behind it is in the files. If anything you read is
-unclear, clone the repository, start an agentic AI assistant in the root of the clone, and
-ask it. It can explain a concept, say why a choice was made, trace a number to the file it
-came from, or relate two results to each other. The instructions it reads on starting
-(`AGENTS.md`, `readme-at-start.md`) orient it to the project, and it answers by reading the
-record rather than from memory. Asking questions changes nothing in the record.
+---
 
-## Where to look
+## Executive summary
 
-| To see | Open |
-|---|---|
-| **The write-up** — what was done, what it found, and where the setup was more trouble than it was worth | [`Human-AI-collaboration/manuscript/26-09-05_illustratingCase.md`](Human-AI-collaboration/manuscript/26-09-05_illustratingCase.md) |
-| Which claim every passage of the write-up rests on | [its provenance sidecar](Human-AI-collaboration/manuscript/26-09-05_illustratingCase_sidecar.md) |
-| **The claim graph** — every statement the analysis supports, each linked to the node and the result file that grounds it, with a map of claims by node | [`AI-generated/claim-tree/claims.md`](AI-generated/claim-tree/claims.md) |
-| **The claim tree** — a diagram of the whole analysis, main path and paths not taken, one page per node giving its claim and its result | [`AI-generated/claim-tree/`](AI-generated/claim-tree/README.md) |
-| How stable the conclusion is under the 32 reasonable analyses around it | [`05_stability`](AI-generated/claim-tree/analysis/05_stability/README.md) |
-| The same model, unchanged, on Thailand and Vietnam | [`06_external`](AI-generated/claim-tree/analysis/06_external/README.md) |
-| **What does not hold** — the reproducibility report, read its last section first | [`AI-generated/repro-report/26-09-05_reproducibilityReport.md`](AI-generated/repro-report/26-09-05_reproducibilityReport.md) |
-| What was released, and the safety scan it passed | [`AI-generated/release/`](AI-generated/release/README.md) |
+### The setup in one picture
 
-The claim collection the manuscript is written from is
-[`Human-AI-collaboration/claims/claims.md`](Human-AI-collaboration/claims/claims.md); the
-one under `AI-generated/claim-tree/` is the same collection with its links made clickable.
-To descend a reported number to the per-cell scores it averages, clone the repository and
-open `AI-generated/hierarchical-report/index.html` in a browser — it is committed, but
-GitHub shows HTML as source rather than as a page. Both views are generated snapshots,
-stamped with the date and commit they were built from.
+```mermaid
+flowchart LR
+  A["Archived data<br/>Archive/"] --> T["Tree of claims<br/>analysis/<br/>71 nodes, 17 judgment calls"]
+  T -->|"analysis/run.sh<br/>main path only"| R["Reported result<br/>conclusion.json"]
+  T -->|"05_stability<br/>paths not taken"| S["32 analyses<br/>a distribution"]
+  R --> C["Claim collection<br/>48 claims"]
+  S --> C
+  C --> W["Write-up<br/>+ provenance sidecar"]
+  V["Checks<br/>invariants · clean-room · outsider"] -.-> T
+  V -.-> C
+```
 
-### The kind of conclusion this produces — the case in brief
+Each folder under `analysis/` is a **node**: one question (`claim.md`), the one script that
+runs it (`run.sh`), its `scripts/`, its `results/` and a `provenance/` record per result.
+Children are either **sub-analyses** (numbered `01_…`, all run) or **alternatives** (lettered
+`a_…`, `b_…`, one marked as the main path). Running `analysis/run.sh` follows the main path at
+every fork and produces the reported number; the stability node runs the paths not taken, so
+the conclusion comes with the distribution around it. Findings become **claims**, each pointing
+at the result file behind it, and the write-up asserts only what a claim supports.
 
-These figures illustrate what a project run this way ends up saying. What matters is less
-the numbers than their shape: a reported value that comes with the distribution around it,
-a held-out check, an external check and a stated noise floor.
+### Where the paper's setup is in this repository
 
-- **A reported value.** The model the case reports is a linear opinion pool over two model
-  families of our own and the two required baselines. Its skill against the reference model
-  (WHO EWARS-csd, at its own defaults) is **+0.1485** on the development backtest (mean CRPS
-  18.817 against 22.098) and **+0.0868** on the held-out year 2010, beating both baselines
-  on each ([`conclusion.json`](analysis/results/main/conclusion.json),
+| The paper's element | Here | Open |
+|---|---|---|
+| A tree of claims, one node per question | `analysis/` — 71 nodes, each a folder | [the claim tree](AI-generated/claim-tree/README.md) |
+| A node: claim, main script, scripts, environment override | `claim.md`, `run.sh`, `scripts/`, plus `results/` and `provenance/`; no node needed its own environment | [a node's folder](analysis/04_score/02_aggregate/) |
+| Sub-analyses — every child runs | numbered children, called in order | [`analysis/run.sh`](analysis/run.sh) |
+| Alternatives — the parent calls only the main path | lettered children; 17 forks, 23 paths not taken | [the judgment calls](AI-generated/claim-tree/decisions.md) |
+| The root reproduces the reported result | `analysis/run.sh` → `analysis/results/main/conclusion.json` | [the clean-room run](AI-generated/validation/26-09-05_cleanroom.md) |
+| Stability: walk the alternatives, enumerated in advance, within a budget | `analysis/05_stability` — 32 analyses, the manifest committed before any ran | [`manifest.csv`](analysis/05_stability/results/manifest.csv) |
+| Rule 1 — provenance for every result | a `provenance/` record per result, naming script digest, inputs, environment, seed, commit | [the headline's record](analysis/provenance/conclude.md) |
+| Rule 2 — manual edits as tracked inputs | the `_edited` convention, via `/manual-edit`; no hand edit was made to any output | [`/manual-edit`](.claude/commands/manual-edit.md) |
+| Rule 3 — exact versions of external programs | a 174-package lockfile and a Docker image; the reference model by image digest, the data by commit and checksum | [`environment/`](environment/README.md) |
+| Rule 4 — version control, instructions included | every provenance record names the code commit *and* the instruction commit | [`AGENTS.md`](AGENTS.md) |
+| Rule 5 — intermediates | each node's `results/<combination>/`, as CSV, JSON and NetCDF | [an example](analysis/01_data/02_characterise/results/) |
+| Rule 6 — seeds | one project seed, `20260822`, derived per component; determinism measured | [`determinism-checks/`](AI-generated/determinism-checks/README.md) |
+| Rule 7 — the data behind every plot | each `fig_*.png` has its `fig_*.csv` beside it | [an example](analysis/05_stability/results/fig_skill_distribution.csv) |
+| Rule 8 — hierarchical output | the tree, then national mean → province → month → per-cell score | `AI-generated/hierarchical-report/index.html`, from a clone |
+| Rule 9 — text ← claims ← results | the claim collection, the write-up, and a sidecar mapping each passage to its claims | [claims](AI-generated/claim-tree/claims.md) · [sidecar](Human-AI-collaboration/manuscript/26-09-05_illustratingCase_sidecar.md) |
+| Rule 10 — public access | this repository, after a secrets and data-permission scan | [`release/`](AI-generated/release/README.md) |
+| Validation: invariants, outsider test | 11 deterministic checks; a clean-room rebuild and run; a fresh agent following the instructions | [`validation/`](AI-generated/validation/README.md) |
+| Trade-offs stated, not drifted into | tracking level, storage and compute budget fixed in advance | [the settings](readme-at-start.md#at-a-glance) |
+| Skills | 17 in `.claude/commands/` — one per rule, five for the machinery, two conveniences | [`.claude/commands/`](.claude/commands/) |
+| The closing reproducibility report | what exists, how it is tracked, and what does not hold | [the report](AI-generated/repro-report/26-09-05_reproducibilityReport.md) |
+
+### A guided tour, in seven stops
+
+Each stop starts with an **overview**, enough to see what kind of thing it is, and then names
+**one detail** to open so that you see it at work. Stops 1–5 cover the method; 6 and 7
+cover its limits and how the work came about.
+
+**1. The question, and the shape of the analysis.**
+*Overview:* [the claim tree](AI-generated/claim-tree/README.md) — a diagram of all 71 nodes;
+solid arrows are the reported analysis, dashed boxes the paths not taken.
+*Detail:* [`analysis/claim.md`](analysis/claim.md), the root question in two halves (does the
+model beat its baselines; how far does that survive the reasonable alternatives) with the
+answers below it. Then [`analysis/run.sh`](analysis/run.sh): six lines calling the six
+children, then `conclude.py`. Running that file runs the whole analysis.
+
+**2. The decisions.**
+*Overview:* [the judgment calls](AI-generated/claim-tree/decisions.md) — all 17 forks on one
+page: what each decides, which way the reported analysis went, what it did not take, and how
+far the conclusion moved when the fork was switched.
+*Detail — one fork, end to end:* how the headline mean over provinces is weighted,
+[`analysis/04_score/02_aggregate`](AI-generated/claim-tree/analysis/04_score/02_aggregate/README.md).
+Its [`run.sh`](analysis/04_score/02_aggregate/run.sh) calls only `a_unweighted`; the two other
+weightings sit beside it, complete. Then open the
+[provenance record of `c_caseWeighted`](analysis/04_score/02_aggregate/c_caseWeighted/provenance/aggregate_caseWeighted.md):
+the script and its hash, its inputs, its commit, what it found — weighted by cases, the
+persistence baseline beats the reported model — and three alternatives considered and
+rejected, each with its reason.
+*Two more worth a look:* [which model family](AI-generated/claim-tree/analysis/03_models/03_candidate/README.md),
+the choice the conclusion is most sensitive to on development, decided by a written
+[promotion rule](AI-generated/candidate-forks/family_rule.md); and
+[which provinces to include](AI-generated/claim-tree/analysis/02_setup/03_provinces/README.md),
+fourth of 17 on development and first on the held-out year.
+
+**3. One number, and how it was produced.**
+*Overview:* [`analysis/results/main/conclusion.json`](analysis/results/main/conclusion.json) —
+the reported conclusion as a file. Nothing else in the repository states it; every report
+quotes this file.
+*Detail:* the script that wrote it, [`analysis/scripts/conclude.py`](analysis/scripts/conclude.py),
+and its record, [`analysis/provenance/conclude.md`](analysis/provenance/conclude.md): script
+digest, invocation, inputs, environment, seeds, commit and instruction commit — Rule 1 in one
+file.
+
+**4. The conclusion as a distribution.**
+*Overview:* the [stability node](AI-generated/claim-tree/analysis/05_stability/README.md) and
+its figure, [`fig_skill_distribution.png`](analysis/05_stability/results/fig_skill_distribution.png),
+with the plotted values beside it (Rule 7).
+*Detail:* four claims, each two sentences —
+[C1](AI-generated/claim-tree/claims.md#c1) (the reported score is 13th of 32 reasonable
+analyses), [C4](AI-generated/claim-tree/claims.md#c4) (six of 17 judgment calls move the
+conclusion further than the reference model moves against itself),
+[C7](AI-generated/claim-tree/claims.md#c7) (judgment calls do not add up when combined) and
+[C17](AI-generated/claim-tree/claims.md#c17) (ranking analyses on development is a weak guide
+to the held-out year).
+
+**5. A sentence, traced back to the command that grounds it.** The write-up says that under
+one reasonable weighting a required baseline beats the reported model. Follow it down:
+
+1. the sentence, in [*The stability result*](Human-AI-collaboration/manuscript/26-09-05_illustratingCase.md#the-stability-result-which-is-the-larger-one);
+2. its row in the [sidecar](Human-AI-collaboration/manuscript/26-09-05_illustratingCase_sidecar.md#the-stability-result), which names claim C6;
+3. [C6](AI-generated/claim-tree/claims.md#c6) in the claim collection — the statement, its
+   scope, its node and who made it (`agent-autonomous`), grounded in
+   [`distribution_rows.csv`](analysis/05_stability/results/distribution_rows.csv);
+4. the record of the script that wrote that file,
+   [`report_distribution.md`](analysis/05_stability/provenance/report_distribution.md), with
+   its digest and commit; and below it the per-analysis conclusions, such as
+   [`aggregate_caseWeighted/conclusion.json`](analysis/results/aggregate_caseWeighted/conclusion.json),
+   produced by the fork you opened at stop 2.
+
+**6. The checks, and what does not hold.**
+*Overview:* [the clean-room run](AI-generated/validation/26-09-05_cleanroom.md) — the
+environment built from nothing and `analysis/run.sh` run from a fresh clone: every score from
+a model this project wrote came back identical, 207 of 207, while the reference model, an
+unseeded container, did not. And [the outsider check](AI-generated/validation/26-09-05_outsider.md),
+a fresh agent following the instructions cold.
+*Detail:* [*What does not hold*](AI-generated/repro-report/26-09-05_reproducibilityReport.md#5-what-does-not-hold),
+the last section of the reproducibility report, and the write-up's own
+[*Where this setup was more trouble than it was worth*](Human-AI-collaboration/manuscript/26-09-05_illustratingCase.md#where-this-setup-was-more-trouble-than-it-was-worth).
+
+**7. How the agent and the human worked.**
+*Overview:* the plan's [decision log](Human-input/Plans%20for%20AI%20generation/26-08-22_dengueForecastingCase.md#4b-decisions-settled-during-execution)
+— every decision settled while the work ran, each marked `human-set`,
+`agent-on-human-assessment` or `agent-autonomous` — and
+[how far the plan drifted](AI-generated/plan-drift/README.md) from the version delivered.
+*Detail:* one batch report, [batch 11](AI-generated/batch-reports/26-08-28_b11_ensembleCandidate.md):
+the pooled model, the switch of model family onto it, and a prediction registered before the
+run that turned out to be wrong and was kept where it was written.
+
+### The case in brief
+
+What matters here is less the numbers than their shape: a reported value with the
+distribution around it, a held-out check, an external check and a stated noise floor.
+
+- **A reported value.** The reported model is a linear opinion pool over two model families of
+  our own and the two required baselines. Its skill against the reference model (WHO
+  EWARS-csd, at its own defaults) is **+0.1485** on the development backtest (mean CRPS 18.817
+  against 22.098) and **+0.0868** on the held-out year 2010, beating both baselines on each
+  ([`conclusion.json`](analysis/results/main/conclusion.json),
   [held out](analysis/results/main__holdout/conclusion.json)).
 - **The distribution it belongs to.** Across 32 analyses fixed before any ran, skill spans
-  −0.0724 to +0.2320 on development, where the reported one sits 13th, and −0.5038 to
-  +0.2026 on 2010, where it sits 18th
+  −0.0724 to +0.2320 on development, where the reported one sits 13th, and −0.5038 to +0.2026
+  on 2010, where it sits 18th
   ([`distribution.json`](analysis/05_stability/results/distribution.json),
   [held out](analysis/05_stability/results/holdout_distribution.json)). The model family is
   what the conclusion is sensitive to; the choices inside a family mostly are not.
-- **An external check.** The development-to-final-year drop replicates on Thailand and
-  Vietnam ([`external_vs_laos.json`](analysis/06_external/results/external_vs_laos.json)).
+- **An external check.** The development-to-final-year drop replicates on Thailand and Vietnam
+  ([`external_vs_laos.json`](analysis/06_external/results/external_vs_laos.json)).
 - **Stated limits.** None of it reaches statistical significance and none is claimed. The
-  reference model is unseeded, and its own re-run spread is reported beside every
-  comparison that divides by it.
+  reference model is unseeded, and its own re-run spread is reported beside every comparison
+  that divides by it.
 
-## What this repository is for
+### If something is unclear
+
+The record holds far more detail than any page explains. Clone the repository, start an
+agentic AI assistant in the root of the clone, and ask it: to explain a concept, say why a
+choice was made, trace a number to the file it came from, or relate two results. The
+instructions it reads on starting (`AGENTS.md`, `readme-at-start.md`) orient it to the
+project, and it answers by reading the record. Asking questions changes nothing in it.
+
+---
+
+## Appendix
+
+- [A. What this repository is for](#a-what-this-repository-is-for)
+- [B. How the analysis is organised: a tree of claims](#b-how-the-analysis-is-organised-a-tree-of-claims)
+- [C. How veridicality is ensured](#c-how-veridicality-is-ensured)
+- [D. How provenance and reproducibility are ensured](#d-how-provenance-and-reproducibility-are-ensured)
+- [E. How the write-up is produced from the claims](#e-how-the-write-up-is-produced-from-the-claims)
+- [F. The record of how the work was done](#f-the-record-of-how-the-work-was-done)
+- [G. What is in the repository](#g-what-is-in-the-repository)
+- [H. Reproducing this analysis](#h-reproducing-this-analysis)
+- [I. Not yet done](#i-not-yet-done)
+- [J. Licence](#j-licence)
+
+### A. What this repository is for
 
 It carries out **one research project** and produces **one article** from it, with full
 provenance. The article is the worked case for a manuscript updating *Ten Simple Rules for
@@ -88,7 +215,7 @@ session. The repository's shape answers each of these structurally — the right
 easy thing, and the wrong thing is detectable. [`MOTIVATION.md`](MOTIVATION.md) gives the
 full argument.
 
-## How the analysis is organised: a tree of claims
+### B. How the analysis is organised: a tree of claims
 
 Each folder under [`analysis/`](analysis/README.md) is a node that states one **claim**, an
 analytical aim, in its `claim.md`, alongside the scripts, results and provenance that answer
@@ -113,12 +240,17 @@ reached the same conclusion?" into a computed distribution rather than an assert
 node's answer is recorded as a claim tied to the result file behind it, and the write-up is
 assembled from those claims.
 
-## How veridicality is ensured
+The same code path serves the reported analysis and every alternative: each node below
+`01_data` reads and writes under `results/$COMBO/`, where `COMBO` names one combination of
+choices and defaults to `main`. [`analysis/README.md`](analysis/README.md) explains the
+mechanism and describes every node.
+
+### C. How veridicality is ensured
 
 Reproducibility says what was done; veridicality asks whether the conclusion would survive a
 differently-but-equally-reasonably conducted analysis.
 
-- **The analysis is a tree of questions, not a pipeline of steps** (see above): 71 nodes, 17
+- **The analysis is a tree of questions, not a pipeline of steps** (see B): 71 nodes, 17
   forks, 23 paths not taken, and `analysis/run.sh` still reproduces exactly the reported
   analysis.
 - **The stability analysis is part of the tree.** `05_stability` runs every fork taken alone
@@ -131,18 +263,17 @@ differently-but-equally-reasonably conducted analysis.
 - **An external check** re-runs the reported model, unchanged, on two countries it never saw.
 - **Every judgment call is recorded with its agency** — `human-set`,
   `agent-on-human-assessment` or `agent-autonomous` — in the plan's decision log and the
-  nodes' `claim.md`. How far the plan drifted during execution, and who drove each change,
-  is a reported result in [`AI-generated/plan-drift/`](AI-generated/plan-drift/README.md).
+  nodes' `claim.md`. How far the plan drifted during execution, and who drove each change, is
+  a reported result in [`AI-generated/plan-drift/`](AI-generated/plan-drift/README.md).
 - **Failures are kept**: models that lost, approaches abandoned and defects found stay in the
   record with what went wrong.
 
-## How provenance and reproducibility are ensured
+### D. How provenance and reproducibility are ensured
 
 - **No number reaches a claim except through a file.** Every reported figure is read by a
   script from the files Chap wrote, never from terminal output, and every result carries a
   `provenance/` record naming the script, its digest, the inputs and the commit.
-- **Text is downstream of claims, which are downstream of results** (see *How the write-up
-  is produced from the claims* below).
+- **Text is downstream of claims, which are downstream of results** (see E).
 - **The environment is pinned at three layers**: a declarative specification, an exact lock
   of 174 packages (CPython 3.13.0, `chap-core` 2.1.0), and a Docker image. The reference
   model is pinned by image digest, the data by source-repository commit and checksum.
@@ -160,7 +291,7 @@ The qualification travels with the claim: our models reproduce bit for bit, **th
 model does not** — it is an unseeded container, so every figure dividing by it is a draw,
 and the reports say which ones moved.
 
-## How the write-up is produced from the claims
+### E. How the write-up is produced from the claims
 
 Writing is two steps, kept apart on purpose. First, each finding is recorded as a **claim**
 in the [claim collection](Human-AI-collaboration/claims/claims.md): a statement of one or
@@ -179,25 +310,41 @@ claim points at a result that exists. Keeping the steps apart stops a fluent sen
 running ahead of its number. That is the failure an agent writing from its own context is
 most prone to.
 
-## What is in the repository
+The claim collection is [`Human-AI-collaboration/claims/claims.md`](Human-AI-collaboration/claims/claims.md);
+the copy under `AI-generated/claim-tree/` is the same collection with its links made
+clickable and a map of which node each claim rests on.
+
+### F. The record of how the work was done
+
+The agent worked from a plan written by the human, executed one **batch** per session.
+
+| To see | Open |
+|---|---|
+| The plan: aim, success criterion, non-negotiables, decisions fixed in advance | [`26-08-22_dengueForecastingCase.md`](Human-input/Plans%20for%20AI%20generation/26-08-22_dengueForecastingCase.md) §1–4 |
+| Every decision settled during the work, with its agency | the same plan, [§4b](Human-input/Plans%20for%20AI%20generation/26-08-22_dengueForecastingCase.md#4b-decisions-settled-during-execution) |
+| The batch ledger: one row per batch, its aim, its status, its report | the same plan, [§6](Human-input/Plans%20for%20AI%20generation/26-08-22_dengueForecastingCase.md#6-batch-ledger) |
+| What each batch established, one paragraph each | [`AI-generated/batch-reports/`](AI-generated/batch-reports/README.md) |
+| The plan as delivered, before any of it ran | [`Archive/plan-as-delivered/`](Archive/plan-as-delivered/) |
+| How far the plan moved, measured | [`AI-generated/plan-drift/`](AI-generated/plan-drift/README.md) |
+| A counterfactual run outside the tree: the promotion rule iterated to a fixpoint | the branch `greedy`, never merged |
+| The task log | [`AI-internal/ai_task_history.md`](AI-internal/ai_task_history.md) |
+| The project's full state, every setting and every reported figure | [`readme-at-start.md`](readme-at-start.md) |
+
+### G. What is in the repository
 
 | Path | Holds |
 |---|---|
-| [`analysis/`](analysis/README.md) | The claim tree. `analysis/run.sh` reproduces the whole reported analysis, the distribution around it and the external check. |
+| [`analysis/`](analysis/README.md) | The claim tree. `analysis/run.sh` reproduces the whole reported analysis, the distribution around it and the external check. **Every script that computes a reported result is in a node's `scripts/` here.** |
 | `environment/` | The one main environment; nodes override only where they must. |
-| [`Human-AI-collaboration/claims/`](Human-AI-collaboration/claims/) | The claim collection — every statement bound to its result. |
-| [`Human-AI-collaboration/manuscript/`](Human-AI-collaboration/manuscript/) | The write-up, written from the claims, with its provenance sidecar. |
+| [`Human-AI-collaboration/`](Human-AI-collaboration/README.md) | The claim collection, and the write-up written from it with its provenance sidecar. |
 | `Archive/` | Imported source material — the data, the source manuscript, the plan as delivered — never edited, marked `(IS_SHADOW)`. |
 | [`AI-generated/`](AI-generated/README.md) | Derived documents: the claim-tree and hierarchical views, the reproducibility and release reports, validation runs, plan drift, one report per executed batch. |
-| `AI-internal/` | The machinery: scripts, skill references, the task log. |
-| [`Human-input/`](Human-input/) | The plan the agent executed, one batch per invocation, with its ledger and decision log. |
+| [`AI-internal/`](AI-internal/README.md) | The machinery: the scripts the skills call (the invariant checker, the tree builder, the report builders), skill references, the task log. |
+| [`Human-input/`](Human-input/README.md) | The plan the agent executed, one batch per invocation, with its ledger and decision log. |
 | `AGENTS.md`, `.claude/commands/` | The standing instructions and the skills — the method. |
+| [`readme-at-start.md`](readme-at-start.md), [`MOTIVATION.md`](MOTIVATION.md) | What this project is, in full; why the repository has this shape. |
 
-[`readme-at-start.md`](readme-at-start.md) states the project in full — its fixed settings,
-what must not happen, and the detailed state of every result — and is the first file an
-agent reads. [`AGENTS.md`](AGENTS.md) says how work is done here.
-
-## Reproducing this analysis
+### H. Reproducing this analysis
 
 Two environments, and they are not interchangeable. `environment/chapenv/` runs the
 analysis; `.venv/` runs the repository's own machinery. Neither is tracked, and both are
@@ -230,13 +377,13 @@ the reference model and the comparisons that divide by it will still run.
 
 `/hierarchical-report` rebuilds the claim-tree and HTML views from the tree in a few seconds.
 
-## Not yet done
+### I. Not yet done
 
 A **citable, versioned snapshot with a persistent identifier** (e.g. a Zenodo DOI) — the one
 step of the release that needs an account the agent does not have. Until it exists, cite
 this repository and the commit you used.
 
-## Licence
+### J. Licence
 
 Two licences, because this repository is both a record and a program.
 

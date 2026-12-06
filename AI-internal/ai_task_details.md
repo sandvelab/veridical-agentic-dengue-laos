@@ -3026,3 +3026,54 @@ collection's header; the sidecar's three bases, from the sidecar's header; and t
 `/validate` checks every claim resolves to an existing result, from `check_invariants.py`.
 The sidecar mapping itself is not script-checked, and the README does not say it is. Every
 relative link was checked to resolve. Ledger row 37 and a §4b entry.
+
+## T39 — outside the plan: a human reader finding their way (2026-11-17)
+
+### What happened
+
+The human asked for a pass over the documents a human meets first, for a reader who has read
+the manuscript's description of the setup — a tree of decisions and computations, through to
+claims and back to the manuscript — and wants to find their way into this record efficiently:
+an executive summary with the essentials and where to go next, illustrated by pointed
+examples (good decisions, claims, scripts), followed by an appendix holding the detail. The
+analysis itself was out of scope.
+
+`README.md` was reorganised: an executive summary — the setup in one Mermaid diagram; a table
+mapping each element of the manuscript's proposed setup and each of the ten rules to where it
+is here and what to open; a guided tour of seven stops, each an overview and one detail (the
+root question and `analysis/run.sh`; the judgment calls and one fork end to end,
+`04_score/02_aggregate`, down to `c_caseWeighted`'s provenance record; the headline
+`conclusion.json` and its record; the stability distribution and four claims; one sentence of
+the write-up traced through the sidecar, C6, `distribution_rows.csv` and its record; the
+clean-room and outsider checks and *What does not hold*; the decision log and one batch
+report); the case in brief — followed by appendices A–J holding the earlier sections.
+`readme-at-start.md` gained *In brief* (the project, where it stands, an *At a glance*
+settings table, the result in four lines, the five non-negotiables in one line each, where
+things are), with every earlier section kept unchanged as appendices A–H. The summary names
+where the project seed is declared and not its digits: `project_seed.py` reads the first
+matching row of that file, and a second copy is the seed written down twice. The seed was
+re-read after the edit and is unchanged, `20260822`, and occurs once in the file.
+`analysis/README.md` gained what a node folder holds, how to read the names, the six parts
+with what to open first in each, and the `COMBO` mechanism in three sentences, with the
+node-by-node map as the appendix. Short summaries were added to the READMEs of
+`AI-generated/`, `Human-AI-collaboration/` (the anatomy of a claim, using C6), `AI-internal/`
+(where the scripts are) and `Human-input/`, and to the top of `MOTIVATION.md` (each of its
+five ideas with where to see it here).
+
+`build_claim_tree_md.py` gained a page, `decisions.md`: one row per alternatives node — its
+question, main path, paths not taken, and the largest move in the skill score on development
+and on 2010, bold where it exceeds that dataset's reference noise band — displayed from
+`analysis/05_stability/results/fork_sensitivity_both.csv` and the two `distribution` files as
+written. Each fork's node page carries the same figures in one line, and the overview names
+three ways in and how to read a node page.
+
+Corrected in passing: `AI-generated/README.md` said the reproducibility report did not yet
+exist and the HTML report was gitignored, gave a superseded page count, and listed neither the
+claim tree nor the release; `folder-structure.md` named a `reproducibility-report/` folder
+that is `repro-report/`, omitted four `AI-generated/` folders, and described node naming as
+numbered only; `useful-scripts/README.md` had no row for `build_claim_tree_md.py`.
+
+Every relative link and `#anchor` in the edited documents and in the rebuilt claim tree was
+checked to resolve, with GitHub's heading slugs; the README's diagram was rendered with
+mermaid-cli. Ledger row 38 and a §4b entry. The task log carries two entries numbered T38,
+from rows 36 and 37; this entry is T39 and the duplicate is left as recorded.
