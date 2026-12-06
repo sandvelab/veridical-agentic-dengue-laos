@@ -3127,6 +3127,22 @@ Every relative link and `#anchor` in the ten edited or rebuilt entry documents w
 resolve, 503 links. The README's diagram changed in two node labels only and was not
 re-rendered. Ledger row 39 and a §4b entry.
 
+### The file names, settled the same day
+
+The human then asked whether `claim.md` and `claims.md` could themselves be renamed, to
+`question_claim.md` and `result_claims.md`, and whether reproducibility would suffer. Measured
+before answering: no stored result contains either name; eight scripts under `analysis/` read
+`claim.md` by name, among them `conclude.py`, the stability inventory and the pool's member
+resolution, and 27 provenance records bind those scripts' digests; nine machinery scripts name
+one or both files; no script under `analysis/` reads `claims.md`. So the figures would not
+move, but renaming `claim.md` would make every one of those records stale and leave the
+clean-room run of 2026-09-05 verifying script text that no longer exists, while the archived
+manuscript and the batch reports would keep the old name regardless. The human settled it on
+the agent's assessment: **the file names stay in this case**, and the rename belongs in the
+paper and in the starting point future projects are copied from. Neither of those is in this
+repository or reachable from the session, so nothing was changed there; the passages and
+files concerned were listed for the human in the session. Recorded in §4b under row 39.
+
 ### Left open, for the human
 
 - Rows 38 and 39 were committed as two commits and pushed on 2026-12-06, on the human's
